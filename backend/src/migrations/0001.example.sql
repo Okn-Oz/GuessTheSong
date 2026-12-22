@@ -1,0 +1,3 @@
+CREATE TABLE songs (
+    id UUID PRIMARY KEY DEFAULT uuidv7()
+)
