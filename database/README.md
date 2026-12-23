@@ -3,15 +3,15 @@
 PostgreSQL schema and integration contract for **GuessTheSong**.
 
 - **Engine:** PostgreSQL 13+ (tested without Docker; uses built-in `gen_random_uuid()` and the standard trusted `pg_trgm` extension)
-- **Migration location:** [0001_init_schema.sql](../database/migrations/0001_init_schema.sql) (in Rust backend: `sqlx::migrate!("../database/migrations")`)
-- **Example seed & queries:** [seed_example.sql](../database/seeds/seed_example.sql)
+- **Migration location:** [0001_init_schema.sql](migrations/0001_init_schema.sql) (in Rust backend: `sqlx::migrate!("../database/migrations")`)
+- **Example seed & queries:** [seed_example.sql](seeds/seed_example.sql)
 - **Scope:** Song catalog (`songs`), 5 cumulative audio layer file paths (`song_layers`), and completed single-song round results (`game_rounds`). Active in-progress round state is handled by the backend (Redis/memory); user accounts, leaderboards, and multi-song sessions are OOS.
 
 ---
 
 ## Entity-Relationship Diagram (ERD)
 
-![GuessTheSong Database ERD](../database/erd.png)
+![GuessTheSong Database ERD](erd.png)
 
 <details>
 <summary>Mermaid source (Chen Notation)</summary>
@@ -116,7 +116,7 @@ Always store relative paths with forward slashes (`/`), never machine-specific a
 - **Guessing flow:** Players search via autocomplete and pick a song (`song_id`), allowing exact ID comparison (`guessed_song_id == round.song_id`).
 - **Scoring (calculated in backend):** Starts at `1000` points on layer 1, `-200` per additional layer (`1000 / 800 / 600 / 400 / 200`), and `0` when `outcome` is `'lost'` or `'skipped'`.
 - **Migrations in Rust (`sqlx`):** Load migrations from the top-level database directory via `sqlx::migrate!("../database/migrations")`.
-- **Core queries:** Ready-to-use SQL queries for picking a random 5-layer song, fetching `file_path` by `(song_id, layer_number)`, autocomplete search, and inserting round results are provided in [seed_example.sql](../database/seeds/seed_example.sql).
+- **Core queries:** Ready-to-use SQL queries for picking a random 5-layer song, fetching `file_path` by `(song_id, layer_number)`, autocomplete search, and inserting round results are provided in [seed_example.sql](seeds/seed_example.sql).
 
 ---
 
