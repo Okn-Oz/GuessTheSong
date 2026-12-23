@@ -1,8 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
-// Bu sürüm statik: hiçbir buton, sekme ya da kutu bir şey yapmaz.
-// Sadece ekranın React ile yazılmış görünümüdür.
 
 // Dalga formu çubuk yükseklikleri (px), Figma tasarımından alındı.
 const DALGA = [
@@ -14,14 +12,14 @@ const DALGA = [
 ];
 
 // Yeşil (çalınmış) çubuk sayısı
-const YESIL_CUBUK = 28;
+const YESIL_CUBUK = 0;
 
 const KATMANLAR = [
-  { ad: "Layer 1", durum: "Drums · Unlocked", acik: true },
-  { ad: "Layer 2", durum: "2nd layer", acik: false },
-  { ad: "Layer 3", durum: "3rd layer", acik: false },
-  { ad: "Layer 4", durum: "4th layer", acik: false },
-  { ad: "Layer 5", durum: "5th layer", acik: false },
+  { ad: "Layer 1", durum: "First layer" },
+  { ad: "Layer 2", durum: "2nd layer" },
+  { ad: "Layer 3", durum: "3rd layer" },
+  { ad: "Layer 4", durum: "4th layer" },
+  { ad: "Layer 5", durum: "5th layer" },
 ];
 
 const ADIMLAR = [
@@ -38,6 +36,42 @@ const ADIMLAR = [
     metin: "Search by song or artist, then submit your guess.",
   },
 ];
+
+const NASIL_ADIMLARI = [
+  { baslik: "Listen", metin: "Your first clue is just the drums." },
+  { baslik: "Unlock a layer", metin: "Each new layer costs 200 points." },
+  {
+    baslik: "Guess the song",
+    metin: "Pick a song and submit your guess. You have 5 guesses.",
+  },
+];
+
+// "How to play" sayfası. onDon: "Back to game" düğmesine basınca çalışır.
+function NasilOynanir({ onDon }) {
+  return (
+    <section className="nasil-oyna">
+      <p className="ustetiket">LAYERS / DEMO</p>
+      <h2>How to play</h2>
+      <p className="altyazi">Every layer is a new clue.</p>
+
+      <ol className="nasil-adimlar">
+        {NASIL_ADIMLARI.map((a, i) => (
+          <li key={a.baslik}>
+            <span className="nasil-no">0{i + 1}</span>
+            <div>
+              <p className="adim-baslik">{a.baslik}</p>
+              <p className="adim-metin">{a.metin}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <button type="button" className="birincil-buton nasil-dugme" onClick={onDon}>
+        Back to game
+      </button>
+    </section>
+  );
+}
 
 function KilitIkonu() {
   return (
@@ -77,6 +111,23 @@ function OnayIkonu() {
 
 export default function App() {
   const kapsayiciRef = useRef(null);
+  // Hangi sayfa açık: "Play" ya da "How to play"
+  const [sekme, setSekme] = useState("Play");
+  // Kaç katman açık: 1 ile başlar
+  const [acikSayisi, setAcikSayisi] = useState(1);
+
+  // Can 5 ile başlar, açılan her yeni katmanda 1 azalır.
+  const kalanCan = KATMANLAR.length - (acikSayisi - 1);
+
+  // Puan 1000 ile başlar, açılan her yeni katmanda 200 düşer.
+  const puan = 1000 - (acikSayisi - 1) * 200;
+
+  // Sıradaki katmanı açar, son katmandan öteye geçmez.
+  function katmanAc() {
+    if (acikSayisi < KATMANLAR.length) {
+      setAcikSayisi(acikSayisi + 1);
+    }
+  }
 
   // Bilgisayarda sayfayı kaydırmadan ekrana sığacak orana küçültür.
   useEffect(() => {
@@ -121,11 +172,14 @@ export default function App() {
           </div>
 
           <nav className="sekmeler">
-            <button type="button" className="sekme aktif">
+            <button type="button" className="sekme" onClick={() => setSekme("Play")}>
               Play
-              <span className="sekme-cizgi" />
             </button>
-            <button type="button" className="sekme">
+            <button
+              type="button"
+              className="sekme"
+              onClick={() => setSekme("How to play")}
+            >
               How to play
             </button>
           </nav>
@@ -133,162 +187,162 @@ export default function App() {
           <span className="slogan">YOUR DAILY MUSIC BREAK</span>
         </header>
 
-        <div className="ana-alan">
-          <section className="baslik-alani">
-            <div>
-              <p className="ustetiket">EVERY LAYER IS A CLUE</p>
-              <h1>How many layers will it take?</h1>
-              <p className="altyazi">
-                Unlock instruments one by one, listen closely, and guess the song.
-              </p>
-            </div>
-            <div className="rozet">Daily game / #024</div>
-          </section>
-
-          <div className="izgara">
-            <section className="panel">
-              <div className="panel-ust">
-                <div className="panel-etiket">
-                  <span className="sayi">01</span>
-                  <span>START WITH THE BEAT</span>
-                </div>
-                <span className="hap">1 of 5 layers open</span>
-              </div>
-
-              <h2 className="panel-baslik">One song. Five layers.</h2>
-              <p className="altyazi">
-                You’re only hearing the drums. Sound familiar?
-              </p>
-
-              <div className="oynatici">
-                <button type="button" className="oynat-dugme" aria-label="Play">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="#000">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </button>
-
-                <div className="dalga-alani">
-                  <span className="kanal-etiketi">Drums</span>
-                  <div className="dalga">
-                    {DALGA.map((h, i) => (
-                      <span
-                        key={i}
-                        className="cubuk"
-                        style={{
-                          height: h,
-                          background: i < YESIL_CUBUK ? "#32D74B" : "#5E5E5E",
-                        }}
-                      />
-                    ))}
-                  </div>
-                  <div className="zaman">
-                    <span>00:00</span>
-                    <span>00:15</span>
-                  </div>
-                </div>
-
-                <svg
-                  className="ses"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#fff"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                  <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                  <path d="M19 5a9 9 0 0 1 0 14" />
-                </svg>
-              </div>
-
-              <div className="katmanlar">
-                {KATMANLAR.map((k) => (
-                  <div key={k.ad} className={`katman ${k.acik ? "acik" : ""}`}>
-                    {k.acik ? <OnayIkonu /> : <KilitIkonu />}
-                    <span className="katman-ad">{k.ad}</span>
-                    <span className="katman-durum">{k.durum}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="ayirac" />
-
-              <div className="tahmin-ust">
-                <h3>What’s your guess?</h3>
-                <span className="kalan">
-                  Guesses left: <strong>5</strong>
-                </span>
-              </div>
-
-              <div className="tahmin-satir">
-                <div className="girdi-sarmal">
-                  <input
-                    className="tahmin-girdi"
-                    placeholder="Click to choose a song..."
-                    readOnly
-                  />
-                </div>
-                <button className="gonder-dugme" type="button">
-                  Submit guess
-                </button>
-              </div>
-
-              <div className="alt-satir">
-                <button className="katman-dugme" type="button">
-                  Unlock next layer
-                </button>
-                <span className="maliyet">−200 points · Adds bass</span>
-                <button className="atla" type="button">
-                  Skip song →
-                </button>
+        {sekme === "How to play" ? (
+          <NasilOynanir onDon={() => setSekme("Play")} />
+        ) : (
+          <div className="ana-alan">
+            <section className="baslik-alani">
+              <div>
+                <p className="ustetiket">EVERY LAYER IS A CLUE</p>
+                <h1>How many layers will it take?</h1>
+                <p className="altyazi">
+                  Unlock instruments one by one, listen closely, and guess the song.
+                </p>
               </div>
             </section>
 
-            <aside className="kenar">
-              <div className="puan-karti">
-                <p className="puan-etiket">POINTS UP FOR GRABS</p>
-                <div className="puan-satir">
-                  <span className="puan-sayi">1,000</span>
-                  <span className="puan-birim">points</span>
+            <div className="izgara">
+              <section className="panel">
+                <div className="panel-ust">
+                  <div className="panel-etiket">
+                    <span className="sayi">01</span>
+                    <span>START WITH THE BEAT</span>
+                  </div>
+                  <span className="hap">{acikSayisi} of 5 layers open</span>
                 </div>
-                <p className="puan-baslik">Fewer clues, more points.</p>
-                <p className="puan-not">Each new layer costs 200 points.</p>
-                <div className="puan-segmentler">
-                  <span className="dolu" />
-                  <span />
-                  <span />
-                  <span />
-                  <span />
+
+                <h2 className="panel-baslik">One song. Five layers.</h2>
+                <p className="altyazi">
+                  You’re only hearing the drums. Sound familiar?
+                </p>
+
+                <div className="oynatici">
+                  <button type="button" className="oynat-dugme" aria-label="Play">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="#000">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </button>
+
+                  <div className="dalga-alani">
+                    <div className="dalga">
+                      {DALGA.map((h, i) => (
+                        <span
+                          key={i}
+                          className="cubuk"
+                          style={{
+                            height: h,
+                            background: i < YESIL_CUBUK ? "#32D74B" : "#5E5E5E",
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <div className="zaman">
+                      <span>00:00</span>
+                      <span>00:15</span>
+                    </div>
+                  </div>
+
+                  <svg
+                    className="ses"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#fff"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                    <path d="M19 5a9 9 0 0 1 0 14" />
+                  </svg>
                 </div>
-              </div>
 
-              <div className="nasil-karti">
-                <h2>Trust your ears.</h2>
-                <p className="altyazi">Get closer one layer at a time.</p>
-
-                <ol className="adimlar">
-                  {ADIMLAR.map((a, i) => (
-                    <li key={a.baslik}>
-                      <span className="adim-no">{i + 1}</span>
-                      <div>
-                        <p className="adim-baslik">{a.baslik}</p>
-                        <p className="adim-metin">{a.metin}</p>
-                      </div>
-                    </li>
+                <div className="katmanlar">
+                  {KATMANLAR.map((k, i) => (
+                    <div key={k.ad} className={`katman ${i < acikSayisi ? "acik" : ""}`}>
+                      {i < acikSayisi ? <OnayIkonu /> : <KilitIkonu />}
+                      <span className="katman-ad">{k.ad}</span>
+                      <span className="katman-durum">{k.durum}</span>
+                    </div>
                   ))}
-                </ol>
-              </div>
-            </aside>
-          </div>
+                </div>
 
-          <footer className="alt-bilgi">
-            <span>HEADPHONES ON. LISTEN CLOSELY.</span>
-            <span>A new song every day. A new clue in every layer.</span>
-          </footer>
-        </div>
+                <div className="ayirac" />
+
+                <div className="tahmin-ust">
+                  <h3>What’s your guess?</h3>
+                  <span className="kalan">
+                    Guesses left: <strong>5</strong>
+                  </span>
+                </div>
+
+                <div className="tahmin-satir">
+                  <div className="girdi-sarmal">
+                    <input
+                      className="tahmin-girdi"
+                      placeholder="Click to choose a song..."
+                      readOnly
+                    />
+                  </div>
+                  <button className="gonder-dugme" type="button">
+                    Submit guess
+                  </button>
+                </div>
+
+                <div className="alt-satir">
+                  <button className="katman-dugme" type="button" onClick={katmanAc}>
+                    Unlock next layer
+                  </button>
+                  <span className="maliyet">−200 points</span>
+                  <button className="atla" type="button">
+                    Skip song →
+                  </button>
+                </div>
+              </section>
+
+              <aside className="kenar">
+                <div className="puan-karti">
+                  <p className="puan-etiket">POINTS UP FOR GRABS</p>
+                  <div className="puan-satir">
+                    <span className="puan-sayi">{puan.toLocaleString("en-US")}</span>
+                    <span className="puan-birim">points</span>
+                  </div>
+                  <p className="puan-baslik">Fewer clues, more points.</p>
+                  <p className="puan-not">Each new layer costs 200 points.</p>
+                  <div className="puan-segmentler">
+                    {KATMANLAR.map((k, i) => (
+                      <span key={k.ad} className={i < kalanCan ? "dolu" : ""} />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="nasil-karti">
+                  <h2>Trust your ears.</h2>
+                  <p className="altyazi">Get closer one layer at a time.</p>
+
+                  <ol className="adimlar">
+                    {ADIMLAR.map((a, i) => (
+                      <li key={a.baslik}>
+                        <span className="adim-no">{i + 1}</span>
+                        <div>
+                          <p className="adim-baslik">{a.baslik}</p>
+                          <p className="adim-metin">{a.metin}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </aside>
+            </div>
+
+            <footer className="alt-bilgi">
+              <span>HEADPHONES ON. LISTEN CLOSELY.</span>
+              <span>A new song every day. A new clue in every layer.</span>
+            </footer>
+          </div>
+        )}
       </div>
     </div>
   );

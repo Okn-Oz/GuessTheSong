@@ -1,6 +1,4 @@
-/* GuessTheSong · Figma "Game · 1 layer · 5 guesses" (node 2502:7) */
-
-/* .sayfa: tüm sayfanın zemini (siyah), yazı rengi (beyaz) ve fontu (Inter) */
+/* .sayfa: tüm sayfa */
 .sayfa {
   min-height: 100vh;
   background: #000000;
@@ -9,7 +7,7 @@
   box-sizing: border-box;
 }
 
-/* .kapsayici: içeriği ortalar, en fazla 1312 px genişlik, kenarlarda 16 px boşluk */
+/* .kapsayici: içeriği ortalar */
 .kapsayici {
   width: 100%;
   max-width: 1312px;
@@ -18,9 +16,7 @@
   box-sizing: border-box;
 }
 
-/* ---------- Üst menü ---------- */
-
-/* .ust-menu: 76 px yüksekliğinde üst çubuk, altında gri çizgi */
+/* .ust-menu: */
 .ust-menu {
   height: 76px;
   display: flex;
@@ -36,7 +32,7 @@
   gap: 14px;
 }
 
-/* .marka-ikon: yeşil yuvarlak logo kutusu (36 px) */
+/* .marka-ikon: yeşil yuvarlak logo kutusu  */
 .marka-ikon {
   width: 36px;
   height: 36px;
@@ -55,14 +51,14 @@
   background: #000000;
 }
 
-/* .marka-ad: "GuessTheSong" yazısının boyutu ve kalınlığı */
+/* .marka-ad: GuessTheSong yazısının boyutu ve kalınlığı */
 .marka-ad {
   font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.3px;
 }
 
-/* .sekmeler: "Play" ve "How to play" sekmelerini yan yana dizer, aralarında 56 px boşluk */
+/* .sekmeler: "Play" ve "How to play" sekmelerini yan yana dizer/
 .sekmeler {
   display: flex;
   align-items: stretch;
@@ -81,23 +77,7 @@
   cursor: pointer;
 }
 
-/* .sekme.aktif: seçili sekmenin yazısı yeşil olur */
-.sekme.aktif {
-  color: #32d74b;
-}
-
-/* .sekme-cizgi: aktif sekmenin altındaki 3 px yeşil çizgi */
-.sekme-cizgi {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  background: #32d74b;
-  border-radius: 2px;
-}
-
-/* .slogan: sağdaki "YOUR DAILY MUSIC BREAK" yazısı (küçük, gri) */
+/* .slogan: sağdaki "YOUR DAILY MUSIC BREAK" yazısı */
 .slogan {
   align-self: center;
   font-size: 12px;
@@ -106,13 +86,12 @@
 }
 
 /* ---------- Başlık ---------- */
-
 /* .ana-alan: üst menü ile başlık arasında 24 px boşluk */
 .ana-alan {
   margin-top: 24px;
 }
 
-/* .baslik-alani: başlık bloğu, sol metin ve sağdaki rozet arasında yayılır */
+/* .baslik-alani: başlık bloğu, içindeki metinleri tutar */
 .baslik-alani {
   display: flex;
   justify-content: space-between;
@@ -146,22 +125,7 @@
   line-height: 1.4;
 }
 
-/* .rozet: sağdaki "Daily game / #024" kutusu. Bu bir sınıf, o yüzden başında nokta var */
-.rozet {
-  margin-top: 40px;
-  height: 44px;
-  padding: 0 24px;
-  border-radius: 22px;
-  background: #1c1c1e;
-  color: #ffffff;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
 /* ---------- Izgara ---------- */
-
 /* .izgara: iki sütun. Solda 944 px oyun paneli, sağda 344 px kenar çubuğu, arada 24 px boşluk */
 .izgara {
   display: grid;
@@ -223,7 +187,6 @@
 }
 
 /* ---------- Oynatıcı ---------- */
-
 /* .oynatici: 140 px yüksekliğinde siyah ses kutusu, içinde düğme, dalga ve ses ikonu */
 .oynatici {
   margin-top: 16px;
@@ -261,13 +224,6 @@
   min-width: 0;
 }
 
-/* .kanal-etiketi: "Drums" gibi çalan enstrüman adı, yeşil */
-.kanal-etiketi {
-  font-size: 14px;
-  font-weight: 600;
-  color: #32d74b;
-}
-
 /* .dalga: 58 px yüksekliğinde ses dalgası alanı, çubuklar arası 4 px */
 .dalga {
   height: 58px;
@@ -298,7 +254,6 @@
 }
 
 /* ---------- Katmanlar ---------- */
-
 /* .katmanlar: 5 katman kutusunu yan yana dizer, aralarında 15 px boşluk */
 .katmanlar {
   margin-top: 16px;
@@ -345,7 +300,7 @@
   color: #32d74b;
 }
 
-/* .katman-durum: alttaki "Drums · Unlocked" ya da "2nd layer" yazısı */
+/* .katman-durum: alttaki "First layer" ya da "2nd layer" yazısı */
 .katman-durum {
   position: absolute;
   left: 16px;
@@ -355,7 +310,6 @@
 }
 
 /* ---------- Tahmin ---------- */
-
 /* .ayirac: katmanlar ile tahmin bölümünü ayıran 1 px gri çizgi */
 .ayirac {
   height: 1px;
@@ -397,66 +351,11 @@
   gap: 12px;
 }
 
-/* .girdi-sarmal: arama kutusunu ve öneri listesini saran kutu, kalan genişliği alır */
+/* .girdi-sarmal: tahmin kutusunu saran kutu, kalan genişliği alır */
 .girdi-sarmal {
   flex: 1;
   position: relative;
   min-width: 0;
-}
-
-/* .oneriler: kutunun altında açılan şarkı öneri listesi, üstte gölge ile */
-.oneriler {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  z-index: 10;
-  list-style: none;
-  margin: 0;
-  padding: 6px;
-  border-radius: 12px;
-  background: #2c2c2e;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-}
-
-/* .oneri: listedeki tek bir şarkı satırı, tıklanabilir düğme */
-.oneri {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border: none;
-  border-radius: 8px;
-  background: none;
-  color: #ffffff;
-  text-align: left;
-  cursor: pointer;
-}
-
-/* .oneri:hover: fare üstündeyken satır hafif açılır */
-.oneri:hover {
-  background: #3a3a3c;
-}
-
-/* .oneri-kare: şarkının renkli kare kapak simgesi, 36 px */
-.oneri-kare {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  border-radius: 8px;
-}
-
-/* .oneri-metin: şarkı adı ve sanatçı adının alt alta dizilmesi */
-.oneri-metin {
-  display: flex;
-  flex-direction: column;
-}
-
-/* .oneri-metin small: sanatçı adı, gri ve küçük */
-.oneri-metin small {
-  color: #a1a1a6;
-  font-size: 13px;
 }
 
 /* .tahmin-girdi: şarkı arama kutusu, 52 px yükseklik, koyu gri zemin, yuvarlak köşe */
@@ -521,7 +420,7 @@
   cursor: default;
 }
 
-/* .maliyet: "−200 points · Adds bass" yazısı */
+/* .maliyet: "−200 points" yazısı */
 .maliyet {
   font-size: 15px;
   color: #d1d1d6;
@@ -538,78 +437,8 @@
   cursor: pointer;
 }
 
-/* .mesaj: "Not quite!" gibi bilgi yazısı, kırmızı */
-.mesaj {
-  margin: 12px 0 0;
-  font-size: 14px;
-  color: #ff453a;
-}
-
-/* .mesaj.uyari: "Skipped!" gibi uyarı yazısı, sarı */
-.mesaj.uyari {
-  color: #ffd60a;
-}
-
-/* .sonuc-kutular: sonuç ekranındaki puan ve katman kutularını yan yana dizer */
-.sonuc-kutular {
-  display: flex;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-/* .sonuc-kutular > div: tek bir sonuç kutusu, siyah zemin, en az 140 px */
-.sonuc-kutular > div {
-  min-width: 140px;
-  padding: 16px;
-  border-radius: 16px;
-  background: #000000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-/* .sonuc-sayi: sonuç kutusundaki büyük sayı (+200, 3/5), yeşil */
-.sonuc-sayi {
-  font-size: 32px;
-  font-weight: 700;
-  color: #32d74b;
-}
-
-/* .sonuc-etiket: sonuç kutusundaki küçük "POINTS" / "LAYERS USED" yazısı */
-.sonuc-etiket {
-  font-size: 11px;
-  letter-spacing: 0.5px;
-  color: #a1a1a6;
-}
-
-/* ---------- Sonuç ---------- */
-
-/* .sonuc: doğru ya da yanlış tahmin sonrası paneldeki sonuç ekranı, ortalanmış ve en az 540 px */
-.sonuc {
-  min-height: 540px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 16px;
-}
-
-/* .sonuc h2: "You got it!" gibi sonuç başlığı (34 px) */
-.sonuc h2 {
-  font-size: 34px;
-  font-weight: 700;
-  margin: 0;
-}
-
-/* .puan-metni: "+800 points" gibi kazanılan puan yazısı, yeşil */
-.puan-metni {
-  font-size: 20px;
-  font-weight: 700;
-  color: #32d74b;
-}
-
-/* .birincil-buton: "Play again" gibi ana yeşil düğme, 52 px yükseklik */
+/* ---------- Ana düğme ---------- */
+/* .birincil-buton: "Back to game" ana yeşil düğme, 52 px yükseklik */
 .birincil-buton {
   height: 52px;
   padding: 0 28px;
@@ -624,7 +453,6 @@
 }
 
 /* ---------- Kenar çubuğu ---------- */
-
 /* .kenar: sağdaki iki kartı (puan ve nasıl oynanır) alt alta, 20 px boşlukla dizer */
 .kenar {
   display: flex;
@@ -756,7 +584,7 @@
   justify-content: center;
 }
 
-/* .adim-baslik: "Listen", "Unlock a layer" gibi adım başlığı (17 px) */
+/* .adim-baslik: "Listen", "Unlock a layer" gibi adım başlığı  */
 .adim-baslik {
   font-size: 17px;
   font-weight: 600;
@@ -771,121 +599,7 @@
   margin: 2px 0 0;
 }
 
-/* ---------- Efektler ---------- */
-
-/* .panel (ikinci tanım): oyun kartını göreli konumlandırır, böylece içindeki efektler kartın içinde kalır */
-.panel {
-  position: relative;
-  overflow: hidden;
-}
-
-/* .katman-efekt: yeni katman açılınca kartın üstünde "+ BASS" yazısı, 1,2 sn sonra kaybolur */
-.katman-efekt {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 72px;
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: -2px;
-  color: #32d74b;
-  background: rgba(0, 0, 0, 0.55);
-  pointer-events: none;
-  z-index: 5;
-  animation: katman-acilis 1.2s ease-out forwards;
-}
-
-/* katman-acilis: efekt belirir, büyüyüp küçülür, sonra soluklaşır */
-@keyframes katman-acilis {
-  0% {
-    opacity: 0;
-    transform: scale(1.15);
-  }
-  20% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  75% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-/* .tahmin-girdi.hatali: yanlış tahminde arama kutusu kırmızı çerçeve alır ve sallanır */
-.tahmin-girdi.hatali {
-  box-shadow: inset 0 0 0 1px #ff453a;
-  animation: sars 0.4s ease;
-}
-
-/* sars: kutunun sağa sola sallanma hareketi */
-@keyframes sars {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-6px);
-  }
-  75% {
-    transform: translateX(6px);
-  }
-}
-
-/* .sonuc.kutlama: doğru cevapta sonuç kartı aşağıdan yukarı yumuşakça belirir */
-.sonuc.kutlama {
-  position: relative;
-  animation: belir 0.5s ease-out;
-}
-
-/* belir: sonuç kartının belirme hareketi */
-@keyframes belir {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* .konfeti: konfeti parçalarının bulunduğu, tıklamayı engelleyen tam kaplama alanı */
-.konfeti {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-/* .konfeti span: her renkli parça 8 × 14 px, üstten düşmeye başlar */
-.konfeti span {
-  position: absolute;
-  top: -12px;
-  width: 8px;
-  height: 14px;
-  border-radius: 2px;
-  opacity: 0;
-  animation: dus 2.2s ease-in forwards;
-}
-
-/* dus: konfeti parçasının aşağı düşerken dönmesi ve kaybolması */
-@keyframes dus {
-  0% {
-    opacity: 1;
-    transform: translateY(0) rotate(0deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(420px) rotate(540deg);
-  }
-}
-
 /* ---------- Nasıl oynanır ---------- */
-
 /* .nasil-oyna: "How to play" sayfasının ortadaki kartı, en fazla 560 px */
 .nasil-oyna {
   max-width: 560px;
@@ -935,7 +649,6 @@
 }
 
 /* ---------- Alt bilgi ---------- */
-
 /* .alt-bilgi: sayfanın en altındaki iki yazı, sola ve sağa yaslı */
 .alt-bilgi {
   margin-top: 20px;
@@ -956,10 +669,7 @@
   color: #a1a1a6;
 }
 
-/* ---------- Tek ekrana sığdırma (bilgisayar) ---------- */
-
-/* Sayfa kaymaz. İçerik ortada durur, iki yanda dengeli boşluk kalır.
-   Ölçek ve genişlik App.jsx içinde hesaplanır. */
+/*  Ölçek ve genişlik App.jsx içinde hesaplanır. */
 @media (min-width: 1101px) {
   .sayfa {
     height: 100vh;
@@ -982,10 +692,6 @@
 
   .baslik-alani h1 {
     font-size: 48px;
-  }
-
-  .rozet {
-    margin-top: 24px;
   }
 
   /* Sağ kartlar sol panelle aynı yükseklikte biter. */
@@ -1015,10 +721,10 @@
   .dalga {
     justify-content: space-between;
   }
+
 }
 
 /* ---------- Küçük ekran (tablet, 1100 px ve altı) ---------- */
-
 @media (max-width: 1100px) {
   /* .kapsayici: tablette tüm genişliği kullanır */
   .kapsayici {
@@ -1068,10 +774,10 @@
   .nasil-karti {
     height: auto;
   }
+
 }
 
-/* */
-
+/* for phone  */
 @media (max-width: 640px) {
   /* üst menü alt satıra geçebilir, yükseklik içeriğe göre değişir */
   .ust-menu {
@@ -1099,11 +805,6 @@
     height: 32px;
   }
 
-  /* aktif sekme çizgisi biraz aşağıya iner */
-  .sekme-cizgi {
-    bottom: -8px;
-  }
-
   /* telefonda sağdaki slogan gizlenir, yer açmak için */
   .slogan {
     display: none;
@@ -1114,7 +815,7 @@
     margin-top: 16px;
   }
 
-  /* başlık ve rozet alt alta dizilir */
+  /* başlık alanı alt alta dizilir */
   .baslik-alani {
     flex-direction: column;
     gap: 16px;
@@ -1125,14 +826,6 @@
   .baslik-alani h1 {
     font-size: 30px;
     letter-spacing: -0.8px;
-  }
-
-  /* rozet üst boşluksuz, daha küçük */
-  .rozet {
-    margin-top: 0;
-    height: 36px;
-    padding: 0 16px;
-    font-size: 13px;
   }
 
   /* oyun kartı daha az iç boşluklu ve daha az yuvarlak */
@@ -1245,16 +938,11 @@
     padding: 24px;
   }
 
-  /* sonuç kutuları telefonda eşit genişlikte paylaşılır */
-  .sonuc-kutular > div {
-    min-width: 0;
-    flex: 1;
-  }
-
   /* alt bilgi iki yazı alt alta, sola yaslı */
   .alt-bilgi {
     flex-direction: column;
     gap: 8px;
     text-align: left;
   }
+
 }
