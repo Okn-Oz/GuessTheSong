@@ -1,6 +1,6 @@
 -- Example seed script for inserting a ready song and its 5 cumulative layers atomically.
--- Run manually against a local database (kept outside backend/src/migrations so sqlx does not treat it as a migration):
---   psql -U postgres -d guessthesong -f backend/scripts/seed_example.sql
+-- Run manually against a local database (kept outside database/migrations so sqlx does not treat it as a migration):
+--   psql -U postgres -d guessthesong -f database/seeds/seed_example.sql
 
 BEGIN;
 
