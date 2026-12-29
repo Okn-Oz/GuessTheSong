@@ -23,7 +23,7 @@ def separate(file):
         print(f"Skipped (already separated): {file.name}")
         return
 
-    origin, separated = separator.separate_audio_file(file)
+    _, separated = separator.separate_audio_file(file)
 
     out_dir.mkdir(parents=True, exist_ok=True)
 
