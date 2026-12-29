@@ -5,8 +5,8 @@ import torch
 import demucs.api
 
 BASE_DIR = Path(__file__).resolve().parent
-SONGS_DIR = BASE_DIR / "tracks" / "songs"
-OUTPUT_DIR = BASE_DIR / "tracks" / "separated"
+SONGS_DIR = BASE_DIR / "songs"
+OUTPUT_DIR = BASE_DIR / "separated"
 
 separator = demucs.api.Separator(
     model="htdemucs_6s",

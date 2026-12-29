@@ -1,2 +1,5 @@
 target/
-tracks/
+tracks/separated/
+tracks/songs/*
+!tracks/songs/.gitkeep
+frontend/node_modules/
