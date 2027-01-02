@@ -20,11 +20,13 @@ def separate(file):
     file = Path(file)
     out_dir = OUTPUT_DIR / file.stem
 
-    if all((out_dir / f"{stem}.mp3").exists() for stem in separator.model.sources):
+    stems = [stem for stem in separator.model.sources if stem != "piano"]
+    if all((out_dir / f"{stem}.mp3").exists() for stem in stems):
         print(f"Skipped (already separated): {file.name}")
         return
 
     _, separated = separator.separate_audio_file(file)
+    separated["other"] += separated.pop("piano")
 
     out_dir.mkdir(parents=True, exist_ok=True)
 
